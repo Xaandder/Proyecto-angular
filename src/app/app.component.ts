@@ -9,61 +9,21 @@
 // El @Component({...}) "decora" la clase y le dice a Angular:
 //   - selector: nombre de la etiqueta HTML (<app-root>)
 //   - standalone: este componente se usa solo (no necesita módulos)
-//   - template: HTML inline (también podría ser un archivo aparte)
-//   - styles:   CSS inline (también podría ser un archivo aparte)
+//   - templateUrl: plantilla HTML en un archivo aparte (app.component.html)
+//   - styleUrl:    CSS en un archivo aparte (app.component.css)
 // ============================================================
 
 import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { SaludoComponent } from './saludo/saludo.component';
+import { ListaComponent } from './lista/lista.component';
 
 @Component({
   selector: 'app-root',                  // <app-root> en index.html
   standalone: true,                       // Componente independiente (Angular moderno)
-  imports: [SaludoComponent],             // Aquí se importan otros componentes que usa la plantilla
-  template: `
-    <!-- La vista (HTML) del componente raíz -->
-    <main>
-      <h1>🌱 Mi primera app Angular</h1>
-
-      <!-- Interpolación: {{ }} muestra el valor de la variable "titulo" -->
-      <p>{{ titulo }}</p>
-
-      <!-- Event binding: (click) llama al método "cambiarTitulo()" cuando se hace clic -->
-      <button (click)="cambiarTitulo()">Cambiar título</button>
-
-      <!-- Property binding: [contador] le pasa el valor al componente hijo -->
-      <!-- Event binding: (incrementar) recibe el evento que emite el hijo -->
-      <app-saludo
-        [contador]="contador()"
-        (incrementar)="contadorActualizado($event)">
-      </app-saludo>
-
-      <!-- Directiva *ngIf: muestra el bloque solo si la condición es verdadera -->
-      @if (contador() >= 3) {
-        <p>🎉 ¡Has hecho clic 3 veces o más!</p>
-      }
-    </main>
-  `,
-  styles: [`
-    main {
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 20px;
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      text-align: center;
-    }
-    button {
-      padding: 8px 16px;
-      background: #2e3032;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      margin: 10px;
-    }
-    button:hover { background: #1565c0; }
-  `]
+  imports: [SaludoComponent, FormsModule, ListaComponent], // Aquí se importan otros componentes y módulos que usa la plantilla (FormsModule para [(ngModel)])
+  templateUrl: './app.component.html',    // Vista (HTML) del componente raíz
+  styleUrl: './app.component.css'         // Estilos (CSS) del componente raíz
 })
 export class AppComponent {
   // -------- DATOS (estado del componente) --------
@@ -72,7 +32,17 @@ export class AppComponent {
   // Piensa en un signal como una variable "reactiva".
   contador = signal(0);
 
-  titulo = 'Hola, este es tu primer proyecto Angular.';
+  // Texto de bienvenida que se muestra mientras el campo "titulo" esté vacío
+  tituloInicial = 'Hola, este es tu primer proyecto Angular.';
+
+  // Empieza vacío: el campo de texto muestra la pista y el usuario escribe su propio título
+  titulo = '';
+
+  // Arreglo de ejemplo que se le pasa al componente hijo <app-lista>
+  lista = ['Manzana', 'Banana', 'Cereza'];
+
+  // Color de fondo: se pasa a la variable CSS --color-fondo del <main> (ver app.component.html y .css)
+  colorFondo = '#ffffff';
 
   // -------- MÉTODOS (comportamiento) --------
 
@@ -83,5 +53,10 @@ export class AppComponent {
   // Se ejecuta cuando el componente hijo (<app-saludo>) emite el evento "incrementar"
   contadorActualizado(nuevoValor: number) {
     this.contador.set(nuevoValor);
+  }
+
+  // Pone el contador en 0 (llamado desde el botón "Reiniciar contador")
+  resetearContador() {
+    this.contador.set(0);
   }
 }

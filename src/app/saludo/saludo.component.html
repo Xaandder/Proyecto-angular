@@ -1,0 +1,18 @@
+<!-- Recibimos "contador" del padre y lo mostramos -->
+<section>
+  <h2>👋 Componente Saludo</h2>
+  <p>El contador vale: <strong>{{ contador }}</strong></p>
+
+  <!-- Bloque @if: muestra el mensaje solo cuando el contador recibido llega a 3 o más -->
+  @if (contador >= 3) {
+    <p>🎉 ¡Has hecho clic 3 veces o más!</p>
+  }
+
+  <!-- Al hacer clic emitimos un evento al componente padre -->
+  <button (click)="sumar()">+1</button>
+
+  <!-- ng-content: el padre puede insertar aquí su propio contenido (por ejemplo, un botón debajo de +1) -->
+  <div>
+    <ng-content></ng-content>
+  </div>
+</section>

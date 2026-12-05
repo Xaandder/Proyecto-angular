@@ -1,0 +1,16 @@
+section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff3e0;
+  border-radius: 8px;
+}
+ul {
+  display: inline-block;
+  text-align: left;
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+li {
+  padding: 4px 0;
+}

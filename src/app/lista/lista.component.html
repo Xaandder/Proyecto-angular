@@ -1,0 +1,14 @@
+<!-- Recibimos "elementos" del padre y los mostramos uno por uno -->
+<section>
+  <h2>📋 Componente Lista</h2>
+
+  <!-- @for repite el bloque por cada elemento; "track" ayuda a Angular a identificar cada uno -->
+  <!-- @empty se muestra cuando el arreglo está vacío -->
+  <ul>
+    @for (elemento of elementos; track elemento; let i = $index) {
+      <li>{{ i + 1 }}. {{ elemento }}</li>
+    } @empty {
+      <li>No hay elementos en la lista.</li>
+    }
+  </ul>
+</section>

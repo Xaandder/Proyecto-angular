@@ -1,0 +1,36 @@
+<!-- La vista (HTML) del componente raíz -->
+<!-- Property binding: [style.--color-fondo] define la variable CSS que usa el <main> para su fondo -->
+<main [style.--color-fondo]="colorFondo">
+  <h1>🌱 Mi primera app Angular</h1>
+
+  <!-- Interpolación: {{ }} muestra "titulo" o, si está vacío, el texto de bienvenida "tituloInicial" -->
+  <p>{{ titulo || tituloInicial }}</p>
+
+  <!-- Event binding: (click) llama al método "cambiarTitulo()" cuando se hace clic -->
+  <button (click)="cambiarTitulo()">Cambiar título</button>
+
+  <!-- Two-way binding: [(ngModel)] muestra "titulo" en el input y actualiza "titulo" al escribir -->
+  <div class="campo">
+    <input type="text" [(ngModel)]="titulo" placeholder="Escribe un título">
+    <small>Coloca aquí tu título</small>
+  </div>
+
+  <!-- Two-way binding: [(ngModel)] cambia "colorFondo", que se aplica a la variable CSS --color-fondo -->
+  <div class="campo">
+    <input type="color" [(ngModel)]="colorFondo" title="Color de fondo">
+    <small>Cambia el color de fondo</small>
+  </div>
+
+  <!-- Property binding: [contador] le pasa el valor al componente hijo -->
+  <!-- Event binding: (incrementar) recibe el evento que emite el hijo -->
+  <!-- Contenido proyectado: el botón de reinicio se muestra dentro de <app-saludo>, debajo de +1 -->
+  <app-saludo
+    [contador]="contador()"
+    (incrementar)="contadorActualizado($event)">
+    <!-- Event binding: (click) llama a "resetearContador()" para poner el contador en 0 -->
+    <button (click)="resetearContador()">Reiniciar contador</button>
+  </app-saludo>
+
+  <!-- Property binding: [elementos] le pasa el arreglo "lista" al componente de lista -->
+  <app-lista [elementos]="lista"></app-lista>
+</main>
